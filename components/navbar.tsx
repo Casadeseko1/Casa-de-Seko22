@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Menu, X } from "lucide-react";
+import { ThemeToggle } from "./theme-toggle";
 
 const navLinks = [
   { label: "Collections", href: "#collections" },
@@ -16,9 +17,18 @@ const navLinks = [
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-md border-b border-border">
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? "bg-background/90 backdrop-blur-md border-b border-border shadow-sm py-2" : "bg-transparent border-transparent py-4"}`}>
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-3">
         <Link href="#" className="flex items-center gap-2.5">
           <Image
@@ -29,7 +39,7 @@ export function Navbar() {
             className="h-10 w-auto"
             priority
           />
-          <span className="font-serif text-lg font-semibold text-foreground">
+          <span className={`font-serif text-lg font-semibold ${scrolled ? "text-foreground" : "text-secondary"}`}>
             Casa de Seko
           </span>
         </Link>
@@ -38,39 +48,43 @@ export function Navbar() {
         <ul className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => (
             <li key={link.label}>
-              <Link
+              <a
                 href={link.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className={`text-sm font-medium transition-colors ${scrolled ? "text-muted-foreground hover:text-foreground" : "text-secondary/80 hover:text-secondary"}`}
               >
                 {link.label}
-              </Link>
+              </a>
             </li>
           ))}
         </ul>
 
-        <Link
-          href="https://wa.me/233000000000"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="hidden items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 md:flex"
-        >
-          <WhatsAppIcon className="h-4 w-4" />
-          Order Now
-        </Link>
+        <div className="flex items-center gap-4">
+          <Link
+            href="https://wa.me/233557111559"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 md:flex"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            Order Now
+          </Link>
 
-        {/* Mobile toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen(!mobileOpen)}
-          className="flex items-center justify-center md:hidden"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-        >
-          {mobileOpen ? (
-            <X className="h-6 w-6 text-foreground" />
-          ) : (
-            <Menu className="h-6 w-6 text-foreground" />
-          )}
-        </button>
+          <ThemeToggle scrolled={scrolled || mobileOpen} />
+
+          {/* Mobile toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            className="flex items-center justify-center md:hidden"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          >
+            {mobileOpen ? (
+              <X className={`h-6 w-6 ${scrolled || mobileOpen ? "text-foreground" : "text-secondary"}`} />
+            ) : (
+              <Menu className={`h-6 w-6 ${scrolled ? "text-foreground" : "text-secondary"}`} />
+            )}
+          </button>
+        </div>
       </nav>
 
       {/* Mobile menu */}
@@ -79,18 +93,18 @@ export function Navbar() {
           <ul className="flex flex-col gap-4 pt-4">
             {navLinks.map((link) => (
               <li key={link.label}>
-                <Link
+                <a
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
                   className="block text-base font-medium text-foreground"
                 >
                   {link.label}
-                </Link>
+                </a>
               </li>
             ))}
           </ul>
           <Link
-            href="https://wa.me/233000000000"
+            href="https://wa.me/233557111559"
             target="_blank"
             rel="noopener noreferrer"
             className="mt-4 flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground"

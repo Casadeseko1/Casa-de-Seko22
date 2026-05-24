@@ -9,12 +9,12 @@ const contactInfo = [
   {
     icon: MapPin,
     label: "Address",
-    value: "Spintex Road, Accra, Ghana",
+    value: "Atomic Hill Street, Madina, Accra, Ghana",
   },
   {
     icon: Phone,
     label: "Phone",
-    value: "+233 (0) 201 123 456",
+    value: "+233 (0) 55 711 1559",
   },
   {
     icon: Mail,
@@ -82,7 +82,7 @@ export function Contact() {
                 we{"'"}ll respond instantly.
               </p>
               <a
-                href="https://wa.me/233000000000"
+                href="https://wa.me/233557111559"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"

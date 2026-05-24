@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
 
 const collections = [
   {
@@ -13,7 +16,7 @@ const collections = [
       "Custom corporate gifts",
       "Premium creative kits",
     ],
-    image: "/images/collection-resin.jpg",
+    image: "/images/collection-resin-v2.jpg",
     featured: true,
   },
   {
@@ -26,7 +29,7 @@ const collections = [
       "Functional art objects",
       "Workspace refinement tools",
     ],
-    image: "/images/collection-home-office.jpg",
+    image: "/images/collection-home-office-v2.jpg",
     featured: true,
   },
   {
@@ -39,7 +42,7 @@ const collections = [
       "Premium textiles",
       "Limited capsule collections",
     ],
-    image: "/images/collection-soft-goods.jpg",
+    image: "/images/collection-soft-goods-v2.jpg",
     featured: false,
   },
   {
@@ -52,7 +55,7 @@ const collections = [
       "Dried fruit assortments",
       "Corporate wellness boxes",
     ],
-    image: "/images/collection-healthy.jpg",
+    image: "/images/collection-healthy-v2.jpg",
     featured: false,
   },
   {
@@ -65,7 +68,7 @@ const collections = [
       "Premium small kitchen tools",
       "Modern lighting solutions",
     ],
-    image: "/images/collection-appliances.jpg",
+    image: "/images/collection-appliances-v2.jpg",
     featured: false,
   },
   {
@@ -78,7 +81,7 @@ const collections = [
       "Soft baby textiles",
       "Curated gift boxes",
     ],
-    image: "/images/collection-baby.jpg",
+    image: "/images/collection-baby-v2.jpg",
     featured: false,
   },
 ];
@@ -91,22 +94,43 @@ export function Collections() {
     <section id="collections" className="py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-16 max-w-2xl">
-          <span className="mb-3 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-accent">
+          <motion.span 
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-3 inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-widest text-accent"
+          >
             <Sparkles className="h-4 w-4" />
             Six Curated Collections
-          </span>
-          <h2 className="font-serif text-3xl text-foreground sm:text-4xl lg:text-5xl text-balance">
+          </motion.span>
+          <motion.h2 
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="font-serif text-3xl text-foreground sm:text-4xl lg:text-5xl text-balance"
+          >
             Premium Products. Refined Standards.
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg text-pretty">
+          </motion.h2>
+          <motion.p 
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg text-pretty"
+          >
             Each collection meets our exacting standards: design excellence, functional value, and sustainable or responsible sourcing.
-          </p>
+          </motion.p>
         </div>
 
         {/* Featured collections */}
         <div className="mb-16 grid gap-8 lg:grid-cols-2">
-          {featuredCollections.map((collection) => (
-            <div
+          {featuredCollections.map((collection, index) => (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.2 }}
               key={collection.id}
               className="group overflow-hidden rounded-2xl border border-border bg-card transition-all hover:shadow-lg"
             >
@@ -147,14 +171,18 @@ export function Collections() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 
         {/* Other collections grid */}
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-2">
-          {otherCollections.map((collection) => (
-            <div
+          {otherCollections.map((collection, index) => (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 + index * 0.1 }}
               key={collection.id}
               className="group overflow-hidden rounded-2xl border border-border bg-card transition-all hover:shadow-lg"
             >
@@ -195,12 +223,17 @@ export function Collections() {
                   <ArrowRight className="h-3 w-3" />
                 </Link>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 
         {/* CTA section */}
-        <div className="mt-16 rounded-2xl border border-border bg-card p-8 sm:p-12 text-center">
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          className="mt-16 rounded-2xl border border-border bg-card p-8 sm:p-12 text-center"
+        >
           <h3 className="font-serif text-2xl text-card-foreground">
             Discover Your Collection
           </h3>
@@ -216,14 +249,14 @@ export function Collections() {
             >
               Get in Touch
             </Link>
-            <Link
+            <a
               href="#about"
               className="rounded-full border border-border px-8 py-3.5 text-sm font-semibold text-foreground transition-colors hover:bg-card"
             >
               Learn More
-            </Link>
+            </a>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

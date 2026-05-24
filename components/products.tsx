@@ -1,13 +1,24 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ShoppingBag } from "lucide-react";
+import { motion } from "framer-motion";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 const categories = [
   {
     title: "Healthy Snacks",
     description:
       "All-natural energy bars, premium trail mixes, and dried fruit blends made with locally sourced ingredients. No preservatives, no artificial flavors — just wholesome goodness for everyday nutrition.",
-    image: "/images/snacks.jpg",
+    image: "/images/snacks-v2.jpg",
     tag: "Best Seller",
     available: true,
   },
@@ -16,7 +27,7 @@ const categories = [
     subtitle: "Charcoal Briquettes",
     description:
       "Sustainable charcoal briquettes made from agricultural waste. Burns 40% longer, produces 60% less smoke, and keeps our forests standing. The smarter choice for homes and businesses.",
-    image: "/images/briquettes.jpg",
+    image: "/images/briquettes-v2.jpg",
     tag: "Eco-Friendly",
     available: true,
   },
@@ -24,7 +35,7 @@ const categories = [
     title: "Resin Art Supplies",
     description:
       "Premium epoxy resin kits, pigments, molds, and tools for artists and creators. Unleash your creativity with high-quality supplies designed for stunning resin art projects.",
-    image: "/images/resin-art.jpg",
+    image: "/images/resin-art-v2.jpg",
     tag: "Coming Soon",
     available: false,
   },
@@ -32,7 +43,7 @@ const categories = [
     title: "Fashion",
     description:
       "Conscious, earth-inspired fashion pieces that blend Ghanaian heritage with modern sustainable design. Crafted from eco-friendly materials for the style-conscious individual.",
-    image: "/images/fashion.jpg",
+    image: "/images/fashion-v2.jpg",
     tag: "Coming Soon",
     available: false,
   },
@@ -43,67 +54,130 @@ export function Products() {
     <section id="shop" className="py-24 sm:py-32">
       <div className="mx-auto max-w-7xl px-6">
         <div className="mb-16 max-w-2xl">
-          <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-widest text-accent">
+          <motion.span 
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-3 inline-block text-sm font-semibold uppercase tracking-widest text-accent"
+          >
             Our Shop
-          </span>
-          <h2 className="font-serif text-3xl text-foreground sm:text-4xl lg:text-5xl text-balance">
+          </motion.span>
+          <motion.h2 
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.1 }}
+            className="font-serif text-3xl text-foreground sm:text-4xl lg:text-5xl text-balance"
+          >
             One Brand, Four Purposeful Categories
-          </h2>
-          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg text-pretty">
+          </motion.h2>
+          <motion.p 
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+            className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg text-pretty"
+          >
             Every product under Casa de Seko is united by our commitment to
             quality, sustainability, and conscious living.
-          </p>
+          </motion.p>
         </div>
 
         {/* Featured products - full width cards */}
         <div className="grid gap-8 lg:grid-cols-2">
-          {categories.slice(0, 2).map((cat) => (
-            <div
+          {categories.slice(0, 2).map((cat, index) => (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.2 }}
               key={cat.title}
-              className="group overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-lg"
             >
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <Image
-                  src={cat.image || "/placeholder.svg"}
-                  alt={cat.title}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <span className="absolute top-4 left-4 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
-                  {cat.tag}
-                </span>
-              </div>
-              <div className="p-6 sm:p-8">
-                <h3 className="font-serif text-2xl text-card-foreground">
-                  {cat.title}
-                </h3>
-                {cat.subtitle && (
-                  <p className="mt-0.5 text-sm font-medium text-accent">
-                    {cat.subtitle}
-                  </p>
-                )}
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                  {cat.description}
-                </p>
-                <Link
-                  href="https://wa.me/233000000000"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors hover:text-foreground"
-                >
-                  Order via WhatsApp
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
+              <Dialog>
+                <DialogTrigger asChild>
+                  <div className="group overflow-hidden rounded-2xl border border-border bg-card transition-all hover:shadow-lg cursor-pointer h-full flex flex-col">
+                    <div className="relative aspect-[16/10] overflow-hidden">
+                      <Image
+                        src={cat.image || "/placeholder.svg"}
+                        alt={cat.title}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 50vw"
+                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                      <span className="absolute top-4 left-4 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-primary-foreground">
+                        {cat.tag}
+                      </span>
+                    </div>
+                    <div className="p-6 sm:p-8 flex-1 flex flex-col">
+                      <h3 className="font-serif text-2xl text-card-foreground">
+                        {cat.title}
+                      </h3>
+                      {cat.subtitle && (
+                        <p className="mt-0.5 text-sm font-medium text-accent">
+                          {cat.subtitle}
+                        </p>
+                      )}
+                      <p className="mt-3 text-sm leading-relaxed text-muted-foreground flex-1">
+                        {cat.description}
+                      </p>
+                      <div className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition-colors group-hover:text-foreground">
+                        Quick View
+                        <ArrowRight className="h-4 w-4" />
+                      </div>
+                    </div>
+                  </div>
+                </DialogTrigger>
+                <DialogContent className="sm:max-w-2xl gap-0 p-0 overflow-hidden bg-card border-border">
+                  <div className="grid md:grid-cols-2">
+                    <div className="relative aspect-square md:aspect-auto">
+                      <Image
+                        src={cat.image || "/placeholder.svg"}
+                        alt={cat.title}
+                        fill
+                        className="object-cover"
+                      />
+                    </div>
+                    <div className="p-6 sm:p-8 flex flex-col justify-center">
+                      <DialogHeader>
+                        <DialogTitle className="font-serif text-2xl">
+                          {cat.title}
+                        </DialogTitle>
+                        {cat.subtitle && (
+                          <p className="text-sm font-medium text-accent">
+                            {cat.subtitle}
+                          </p>
+                        )}
+                      </DialogHeader>
+                      <DialogDescription className="mt-4 text-base leading-relaxed text-muted-foreground">
+                        {cat.description}
+                      </DialogDescription>
+                      <div className="mt-8 flex flex-col gap-3">
+                        <Link
+                          href="https://wa.me/233000000000"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-all hover:opacity-90"
+                        >
+                          <ShoppingBag className="h-4 w-4" />
+                          Order on WhatsApp
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            </motion.div>
           ))}
         </div>
 
         {/* Coming Soon categories */}
         <div className="mt-8 grid gap-8 sm:grid-cols-2">
-          {categories.slice(2).map((cat) => (
-            <div
+          {categories.slice(2).map((cat, index) => (
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4 + index * 0.2 }}
               key={cat.title}
               className="group relative overflow-hidden rounded-2xl border border-border bg-card"
             >
@@ -131,12 +205,17 @@ export function Products() {
                   Launching soon — stay tuned
                 </p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 
         {/* Payment info */}
-        <div className="mt-12 rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          className="mt-12 rounded-2xl border border-border bg-card p-6 sm:p-8"
+        >
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
             <div>
               <p className="text-sm font-semibold uppercase tracking-widest text-accent">
@@ -160,7 +239,7 @@ export function Products() {
               Place Your Order
             </Link>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

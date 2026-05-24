@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import { TreePine, Flame, Recycle, Factory } from "lucide-react";
+import { motion } from "framer-motion";
 
 const stats = [
   {
@@ -30,7 +33,12 @@ export function Sustainability() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid items-center gap-16 lg:grid-cols-2">
           {/* Content */}
-          <div>
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
             <span className="mb-3 inline-block text-sm font-semibold uppercase tracking-widest text-accent">
               Sustainable Responsibility
             </span>
@@ -45,9 +53,13 @@ export function Sustainability() {
             </p>
 
             <div className="mt-10 grid grid-cols-2 gap-6">
-              {stats.map((stat) => (
-                <div
+              {stats.map((stat, index) => (
+                <motion.div
                   key={stat.label}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: 0.2 + index * 0.1 }}
                   className="rounded-xl border border-border bg-card p-5"
                 >
                   <stat.icon className="mb-3 h-5 w-5 text-primary" />
@@ -57,22 +69,28 @@ export function Sustainability() {
                   <p className="mt-1 text-sm text-muted-foreground">
                     {stat.label}
                   </p>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Image */}
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
+          <motion.div 
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="relative aspect-[4/5] overflow-hidden rounded-2xl"
+          >
             <Image
-              src="/images/sustainability.jpg"
+              src="/images/sustainability-v2.jpg"
               alt="Lush green forest in Ghana, representing our commitment to sustainability"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />
             <div className="absolute inset-0 bg-primary/20" />
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

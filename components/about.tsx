@@ -37,7 +37,7 @@ export function About() {
           <div className="relative">
             <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
               <Image
-                src="/images/about.jpg"
+                src="/images/about-v2.jpg"
                 alt="The Casa de Seko team working together in our production facility"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"

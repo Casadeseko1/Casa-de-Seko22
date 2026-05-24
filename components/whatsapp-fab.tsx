@@ -3,7 +3,7 @@
 export function WhatsAppFab() {
   return (
     <a
-      href="https://wa.me/233000000000?text=Hi%20Casa%20de%20Seko!%20I%27d%20like%20to%20place%20an%20order."
+      href="https://wa.me/+233557111559?text=Hi%20Casa%20de%20Seko!%20I%27d%20like%20to%20place%20an%20order."
       target="_blank"
       rel="noopener noreferrer"
       className="fixed right-6 bottom-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2"
